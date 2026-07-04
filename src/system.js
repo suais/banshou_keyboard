@@ -4,21 +4,23 @@ const path = require('path');
 const fs = require('fs');
 
 /**
- * 启动应用程序
+ * 启动应用程序 (使用 spawn + detached 让进程独立运行)
  */
 function launchApp(appPath, args = '') {
   return new Promise((resolve, reject) => {
     try {
-      // 使用 start 命令启动，不阻塞
-      const quotedPath = `"${appPath}"`;
-      const cmd = args ? `start "" ${quotedPath} ${args}` : `start "" ${quotedPath}`;
-      exec(cmd, { windowsHide: false }, (error) => {
-        if (error) {
-          reject(error);
-        } else {
-          resolve({ success: true });
-        }
+      const spawnArgs = args ? args.split(/\s+/) : [];
+      const child = spawn(appPath, spawnArgs, {
+        detached: true,
+        stdio: 'ignore',
+        windowsHide: false,
+        shell: true
       });
+      child.on('error', (err) => {
+        reject(err);
+      });
+      child.unref();
+      resolve({ success: true });
     } catch (e) {
       reject(e);
     }
@@ -26,17 +28,25 @@ function launchApp(appPath, args = '') {
 }
 
 /**
- * 打开网站
+ * 打开网站 (使用 cmd /c start 调用默认浏览器)
  */
 function openWebsite(url) {
   return new Promise((resolve, reject) => {
     if (!url.match(/^https?:\/\//)) {
       url = 'https://' + url;
     }
-    exec(`start "" "${url}"`, (error) => {
-      if (error) reject(error);
-      else resolve({ success: true });
-    });
+    try {
+      const child = spawn('cmd', ['/c', 'start', '""', url], {
+        detached: true,
+        stdio: 'ignore',
+        shell: true
+      });
+      child.on('error', reject);
+      child.unref();
+      resolve({ success: true });
+    } catch (e) {
+      reject(e);
+    }
   });
 }
 
@@ -45,10 +55,18 @@ function openWebsite(url) {
  */
 function openFolder(folderPath) {
   return new Promise((resolve, reject) => {
-    exec(`explorer "${folderPath}"`, (error) => {
-      if (error) reject(error);
-      else resolve({ success: true });
-    });
+    try {
+      const child = spawn('explorer', [folderPath], {
+        detached: true,
+        stdio: 'ignore',
+        shell: true
+      });
+      child.on('error', reject);
+      child.unref();
+      resolve({ success: true });
+    } catch (e) {
+      reject(e);
+    }
   });
 }
 
@@ -535,7 +553,7 @@ function openSystemApp(appName) {
     'calc': 'calc.exe',
     'snippingtool': 'snippingtool.exe',
     'control': 'control.exe',
-    'settings': 'start ms-settings:',
+    'settings': 'ms-settings:',
     'regedit': 'regedit.exe',
     'explorer': 'explorer.exe',
     'mstsc': 'mstsc.exe',
@@ -544,10 +562,18 @@ function openSystemApp(appName) {
   const cmd = apps[appName];
   if (!cmd) return Promise.reject(new Error('未知系统应用: ' + appName));
   return new Promise((resolve, reject) => {
-    exec(`start "" ${cmd}`, (error) => {
-      if (error) reject(error);
-      else resolve({ success: true });
-    });
+    try {
+      const child = spawn('cmd', ['/c', 'start', '""', cmd], {
+        detached: true,
+        stdio: 'ignore',
+        shell: true
+      });
+      child.on('error', reject);
+      child.unref();
+      resolve({ success: true });
+    } catch (e) {
+      reject(e);
+    }
   });
 }
 

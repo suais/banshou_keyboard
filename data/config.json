@@ -1,5 +1,17 @@
 {
-  "items": [],
+  "success": true,
+  "items": [
+    {
+      "id": "wechat_test",
+      "type": "app",
+      "name": "微信",
+      "path": "D://Work//HGO//Programs//WeChat//Weixin//Weixin.exe",
+      "url": "",
+      "args": "",
+      "icon": "",
+      "category": "����"
+    }
+  ],
   "categories": [
     "����",
     "����",
