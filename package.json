@@ -1,0 +1,34 @@
+{
+  "name": "banshou-keyboard",
+  "version": "1.0.0",
+  "description": "扳手键盘 - 局域网远程启动器，手机一键唤起电脑应用和网站",
+  "main": "main.js",
+  "scripts": {
+    "start": "node start.js",
+    "test": "node test-server.js",
+    "build": "electron-builder --win",
+    "build-portable": "electron-builder --win portable"
+  },
+  "build": {
+    "appId": "com.banshou.keyboard",
+    "productName": "扳手键盘",
+    "win": {
+      "target": ["nsis", "portable"],
+      "icon": "assets/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    },
+    "files": ["main.js", "src/**/*", "renderer/**/*", "assets/**/*", "node_modules/**/*"]
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.21.0",
+    "qrcode": "^1.5.4"
+  },
+  "devDependencies": {
+    "electron": "^33.0.0",
+    "electron-builder": "^25.1.8"
+  }
+}

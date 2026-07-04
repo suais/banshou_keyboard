@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="theme-color" content="#0f0f23">
+  <title>扳手键盘</title>
+  <link rel="stylesheet" href="web.css">
+</head>
+<body>
+  <div id="app">
+    <!-- 启动页 -->
+    <div id="splash" class="splash-screen">
+      <div class="splash-logo">
+        <div class="splash-icon">
+          <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <rect x="2" y="6" width="20" height="12" rx="2"/>
+            <line x1="6" y1="10" x2="6" y2="10"/>
+            <line x1="10" y1="10" x2="10" y2="10"/>
+            <line x1="14" y1="10" x2="14" y2="10"/>
+            <line x1="18" y1="10" x2="18" y2="10"/>
+            <line x1="6" y1="14" x2="18" y2="14"/>
+          </svg>
+        </div>
+        <h1>扳手键盘</h1>
+        <p>局域网远程启动器</p>
+      </div>
+      <div class="splash-spinner"></div>
+    </div>
+
+    <!-- 主界面 -->
+    <div id="main" class="main-view" style="display:none">
+      <!-- 顶部栏 -->
+      <header class="app-header">
+        <div class="header-left">
+          <div class="server-badge">
+            <span class="status-dot" id="statusDot"></span>
+            <span id="serverName">连接中...</span>
+          </div>
+        </div>
+        <div class="header-right">
+          <button class="icon-btn" id="searchBtn" title="搜索">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8"/>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+            </svg>
+          </button>
+          <button class="icon-btn" id="themeBtn" title="切换主题">
+            <svg class="icon-moon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- 搜索栏 -->
+      <div class="search-bar" id="searchBar" style="display:none">
+        <input type="text" id="searchInput" placeholder="搜索应用或网站..." autocomplete="off">
+        <button class="search-clear" id="searchClear">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"/>
+            <line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- 分类标签 -->
+      <nav class="category-tabs" id="categoryTabs">
+        <button class="cat-tab active" data-cat="all">全部</button>
+      </nav>
+
+      <!-- 启动项网格 -->
+      <main class="content-area">
+        <div class="items-grid" id="itemsGrid">
+          <!-- 动态生成 -->
+        </div>
+        <div class="empty-state" id="emptyState" style="display:none">
+          <div class="empty-icon">
+            <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
+              <rect x="3" y="3" width="7" height="7" rx="1"/>
+              <rect x="14" y="3" width="7" height="7" rx="1"/>
+              <rect x="3" y="14" width="7" height="7" rx="1"/>
+              <rect x="14" y="14" width="7" height="7" rx="1"/>
+            </svg>
+          </div>
+          <p>暂无启动项</p>
+          <span>请在电脑端配置面板中添加</span>
+        </div>
+      </main>
+
+      <!-- 底部导航 -->
+      <nav class="bottom-nav">
+        <button class="nav-item active" data-page="launch">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="2" y="2" width="9" height="9" rx="1"/>
+            <rect x="13" y="2" width="9" height="9" rx="1"/>
+            <rect x="2" y="13" width="9" height="9" rx="1"/>
+            <rect x="13" y="13" width="9" height="9" rx="1"/>
+          </svg>
+          <span>启动</span>
+        </button>
+        <button class="nav-item" data-page="system">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+          </svg>
+          <span>系统</span>
+        </button>
+        <button class="nav-item" data-page="keyboard">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="2" y="6" width="20" height="12" rx="2"/>
+            <line x1="6" y1="10" x2="6" y2="10.01"/>
+            <line x1="10" y1="10" x2="10" y2="10.01"/>
+            <line x1="14" y1="10" x2="14" y2="10.01"/>
+            <line x1="18" y1="10" x2="18" y2="10.01"/>
+            <line x1="6" y1="14" x2="18" y2="14"/>
+          </svg>
+          <span>键盘</span>
+        </button>
+      </nav>
+    </div>
+
+    <!-- 系统控制页面 -->
+    <div id="systemPage" class="page-view" style="display:none">
+      <header class="app-header">
+        <div class="header-left">
+          <button class="icon-btn back-btn" onclick="showPage('launch')">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="19" y1="12" x2="5" y2="12"/>
+              <polyline points="12 19 5 12 12 5"/>
+            </svg>
+          </button>
+          <span class="page-title">系统控制</span>
+        </div>
+        <div class="header-right">
+          <button class="icon-btn" id="themeBtn2">
+            <svg class="icon-moon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <main class="content-area system-content">
+        <!-- 系统状态 -->
+        <section class="sys-section">
+          <h2 class="section-title">系统状态</h2>
+          <div class="status-cards">
+            <div class="status-card">
+              <div class="status-label">CPU</div>
+              <div class="status-value" id="cpuUsage">--%</div>
+              <div class="status-bar"><div class="status-fill" id="cpuBar"></div></div>
+            </div>
+            <div class="status-card">
+              <div class="status-label">内存</div>
+              <div class="status-value" id="memUsage">--%</div>
+              <div class="status-bar"><div class="status-fill" id="memBar"></div></div>
+            </div>
+          </div>
+          <div class="sys-info" id="sysInfo">
+            <div class="info-row"><span>主机名</span><span id="sysHostname">--</span></div>
+            <div class="info-row"><span>运行时间</span><span id="sysUptime">--</span></div>
+            <div class="info-row"><span>内存使用</span><span id="sysMemDetail">--</span></div>
+          </div>
+        </section>
+
+        <!-- 音量控制 -->
+        <section class="sys-section">
+          <h2 class="section-title">音量控制</h2>
+          <div class="volume-control">
+            <div class="volume-display">
+              <button class="vol-btn" data-action="down">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+                  <line x1="23" y1="9" x2="17" y2="15"/>
+                  <line x1="17" y1="9" x2="23" y2="15"/>
+                </svg>
+              </button>
+              <div class="volume-bar-wrap">
+                <div class="volume-bar" id="volumeBar">
+                  <div class="volume-fill" id="volumeFill" style="width:50%"></div>
+                </div>
+                <span class="volume-text" id="volumeText">50%</span>
+              </div>
+              <button class="vol-btn" data-action="up">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+                  <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+                  <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+                </svg>
+              </button>
+            </div>
+            <div class="volume-quick">
+              <button class="quick-btn" data-action="mute">静音</button>
+              <button class="quick-btn" data-vol="0">0%</button>
+              <button class="quick-btn" data-vol="25">25%</button>
+              <button class="quick-btn" data-vol="50">50%</button>
+              <button class="quick-btn" data-vol="75">75%</button>
+              <button class="quick-btn" data-vol="100">100%</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- 媒体控制 -->
+        <section class="sys-section">
+          <h2 class="section-title">媒体控制</h2>
+          <div class="media-controls">
+            <button class="media-btn" data-action="prev">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor">
+                <polygon points="19 20 9 12 19 4 19 20"/>
+                <line x1="5" y1="19" x2="5" y2="5" stroke="currentColor" stroke-width="2"/>
+              </svg>
+              <span>上一曲</span>
+            </button>
+            <button class="media-btn primary" data-action="play_pause">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor">
+                <polygon points="5 3 19 12 5 21 5 3"/>
+              </svg>
+              <span>播放/暂停</span>
+            </button>
+            <button class="media-btn" data-action="next">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor">
+                <polygon points="5 4 15 12 5 20 5 4"/>
+                <line x1="19" y1="5" x2="19" y2="19" stroke="currentColor" stroke-width="2"/>
+              </svg>
+              <span>下一曲</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- 电源控制 -->
+        <section class="sys-section">
+          <h2 class="section-title">电源控制</h2>
+          <div class="power-grid">
+            <button class="power-btn lock" data-action="lock">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="11" width="18" height="11" rx="2"/>
+                <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+              </svg>
+              <span>锁定</span>
+            </button>
+            <button class="power-btn sleep" data-action="sleep">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+              </svg>
+              <span>休眠</span>
+            </button>
+            <button class="power-btn restart" data-action="restart">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="23 4 23 10 17 10"/>
+                <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/>
+              </svg>
+              <span>重启</span>
+            </button>
+            <button class="power-btn shutdown" data-action="shutdown">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M18.36 6.64a9 9 0 1 1-12.73 0"/>
+                <line x1="12" y1="2" x2="12" y2="12"/>
+              </svg>
+              <span>关机</span>
+            </button>
+          </div>
+          <button class="power-cancel" id="powerCancel" style="display:none">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10"/>
+              <line x1="15" y1="9" x2="9" y2="15"/>
+              <line x1="9" y1="9" x2="15" y2="15"/>
+            </svg>
+            取消关机/重启
+          </button>
+        </section>
+
+        <!-- 系统工具 -->
+        <section class="sys-section">
+          <h2 class="section-title">系统工具</h2>
+          <div class="tools-grid">
+            <button class="tool-btn" data-tool="cleanRecycle">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="3 6 5 6 21 6"/>
+                <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+              </svg>
+              <span>清空回收站</span>
+            </button>
+            <button class="tool-btn" data-tool="cleanTemp">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m3 0v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6h14z"/>
+                <line x1="10" y1="11" x2="10" y2="17"/>
+                <line x1="14" y1="11" x2="14" y2="17"/>
+              </svg>
+              <span>清理临时文件</span>
+            </button>
+            <button class="tool-btn" data-tool="screenshot">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
+                <circle cx="12" cy="13" r="4"/>
+              </svg>
+              <span>截图</span>
+            </button>
+            <button class="tool-btn" data-tool="clipboard">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/>
+                <rect x="8" y="2" width="8" height="4" rx="1"/>
+              </svg>
+              <span>剪贴板同步</span>
+            </button>
+            <button class="tool-btn" data-tool="taskmgr">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="18" y1="20" x2="18" y2="10"/>
+                <line x1="12" y1="20" x2="12" y2="4"/>
+                <line x1="6" y1="20" x2="6" y2="14"/>
+              </svg>
+              <span>任务管理器</span>
+            </button>
+            <button class="tool-btn" data-tool="explorer">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>
+              </svg>
+              <span>文件管理器</span>
+            </button>
+            <button class="tool-btn" data-tool="settings">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="3"/>
+                <path d="M12 1v6m0 6v6m11-7h-6m-6 0H1m16.5-6.5l-4.5 4.5m-3 3l-4.5 4.5m0-11l4.5 4.5m3 3l4.5 4.5"/>
+              </svg>
+              <span>系统设置</span>
+            </button>
+            <button class="tool-btn" data-tool="cmd">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="4 17 10 11 4 5"/>
+                <line x1="12" y1="19" x2="20" y2="19"/>
+              </svg>
+              <span>命令提示符</span>
+            </button>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- 虚拟键盘页面 -->
+    <div id="keyboardPage" class="page-view" style="display:none">
+      <header class="app-header">
+        <div class="header-left">
+          <button class="icon-btn back-btn" onclick="showPage('launch')">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="19" y1="12" x2="5" y2="12"/>
+              <polyline points="12 19 5 12 12 5"/>
+            </svg>
+          </button>
+          <span class="page-title">虚拟键盘</span>
+        </div>
+      </header>
+
+      <main class="content-area keyboard-content">
+        <div class="keyboard-section">
+          <h2 class="section-title">文本输入</h2>
+          <p class="section-desc">输入文本后点击发送，将自动粘贴到电脑当前焦点窗口</p>
+          <textarea id="keyboardInput" class="keyboard-input" placeholder="在此输入要发送到电脑的文本..." rows="4"></textarea>
+          <button class="send-btn" id="sendTextBtn">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="22" y1="2" x2="11" y2="13"/>
+              <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+            </svg>
+            发送到电脑
+          </button>
+        </div>
+
+        <div class="keyboard-section">
+          <h2 class="section-title">剪贴板同步</h2>
+          <div class="clipboard-area">
+            <button class="clip-btn" id="clipGetBtn">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                <polyline points="7 10 12 15 17 10"/>
+                <line x1="12" y1="15" x2="12" y2="3"/>
+              </svg>
+              获取电脑剪贴板
+            </button>
+            <button class="clip-btn" id="clipSendBtn">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                <polyline points="17 8 12 3 7 8"/>
+                <line x1="12" y1="3" x2="12" y2="15"/>
+              </svg>
+              发送文本到剪贴板
+            </button>
+            <div class="clipboard-result" id="clipboardResult" style="display:none"></div>
+          </div>
+        </div>
+
+        <div class="keyboard-section">
+          <h2 class="section-title">快捷键</h2>
+          <div class="shortcut-grid">
+            <button class="shortcut-btn" data-key="enter">Enter</button>
+            <button class="shortcut-btn" data-key="esc">Esc</button>
+            <button class="shortcut-btn" data-key="tab">Tab</button>
+            <button class="shortcut-btn" data-key="backspace">退格</button>
+            <button class="shortcut-btn" data-key="del">Delete</button>
+            <button class="shortcut-btn" data-key="space">空格</button>
+            <button class="shortcut-btn" data-key="ctrl_c">Ctrl+C</button>
+            <button class="shortcut-btn" data-key="ctrl_v">Ctrl+V</button>
+            <button class="shortcut-btn" data-key="ctrl_a">Ctrl+A</button>
+            <button class="shortcut-btn" data-key="ctrl_z">Ctrl+Z</button>
+            <button class="shortcut-btn" data-key="ctrl_s">Ctrl+S</button>
+            <button class="shortcut-btn" data-key="alt_tab">Alt+Tab</button>
+            <button class="shortcut-btn" data-key="f5">F5</button>
+            <button class="shortcut-btn" data-key="home">Home</button>
+            <button class="shortcut-btn" data-key="end">End</button>
+            <button class="shortcut-btn" data-key="up">↑</button>
+            <button class="shortcut-btn" data-key="down">↓</button>
+            <button class="shortcut-btn" data-key="left">←</button>
+            <button class="shortcut-btn" data-key="right">→</button>
+            <button class="shortcut-btn" data-key="win">Win</button>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <!-- Toast 提示 -->
+    <div id="toast" class="toast" style="display:none">
+      <div class="toast-content">
+        <span id="toastIcon" class="toast-icon"></span>
+        <span id="toastMsg" class="toast-msg"></span>
+      </div>
+    </div>
+
+    <!-- 加载遮罩 -->
+    <div id="loadingOverlay" class="loading-overlay" style="display:none">
+      <div class="loading-spinner"></div>
+      <p id="loadingText">处理中...</p>
+    </div>
+
+    <!-- 截图预览 -->
+    <div id="screenshotModal" class="modal-overlay" style="display:none">
+      <div class="modal-content screenshot-modal">
+        <div class="modal-header">
+          <h3>截图预览</h3>
+          <button class="icon-btn" onclick="closeModal('screenshotModal')">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="18" y1="6" x2="6" y2="18"/>
+              <line x1="6" y1="6" x2="18" y2="18"/>
+            </svg>
+          </button>
+        </div>
+        <div class="modal-body">
+          <img id="screenshotImg" src="" alt="截图">
+        </div>
+        <div class="modal-footer">
+          <a id="screenshotDownload" class="modal-btn primary" download="screenshot.png">下载截图</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="web.js"></script>
+</body>
+</html>

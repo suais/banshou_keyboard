@@ -1,0 +1,83 @@
+{
+  "items": [
+    {
+      "id": "1",
+      "type": "website",
+      "name": "GitHub",
+      "url": "https://github.com",
+      "icon": "",
+      "category": "浏览",
+      "args": ""
+    },
+    {
+      "id": "2",
+      "type": "website",
+      "name": "Google",
+      "url": "https://google.com",
+      "icon": "",
+      "category": "浏览",
+      "args": ""
+    },
+    {
+      "id": "3",
+      "type": "website",
+      "name": "Bilibili",
+      "url": "https://bilibili.com",
+      "icon": "",
+      "category": "娱乐",
+      "args": ""
+    },
+    {
+      "id": "4",
+      "type": "website",
+      "name": "YouTube",
+      "url": "https://youtube.com",
+      "icon": "",
+      "category": "娱乐",
+      "args": ""
+    },
+    {
+      "id": "5",
+      "type": "app",
+      "name": "记事本",
+      "path": "notepad.exe",
+      "icon": "",
+      "category": "系统",
+      "args": ""
+    },
+    {
+      "id": "6",
+      "type": "app",
+      "name": "计算器",
+      "path": "calc.exe",
+      "icon": "",
+      "category": "系统",
+      "args": ""
+    },
+    {
+      "id": "7",
+      "type": "app",
+      "name": "资源管理器",
+      "path": "explorer.exe",
+      "icon": "",
+      "category": "系统",
+      "args": ""
+    },
+    {
+      "id": "8",
+      "type": "website",
+      "name": "ChatGPT",
+      "url": "https://chat.openai.com",
+      "icon": "",
+      "category": "开发",
+      "args": ""
+    }
+  ],
+  "categories": [
+    "常用",
+    "开发",
+    "浏览",
+    "娱乐",
+    "系统"
+  ]
+}

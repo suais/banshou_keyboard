@@ -1,0 +1,16 @@
+{
+  "items": [],
+  "categories": [
+    "����",
+    "����",
+    "���",
+    "����",
+    "ϵͳ"
+  ],
+  "settings": {
+    "serverPort": 8848,
+    "autoStart": false,
+    "requirePin": false,
+    "pin": ""
+  }
+}
